@@ -71,7 +71,7 @@ export const ProjectDetailPage: React.FC = () => {
             <div className="flex aspect-[16/9] flex-col items-center justify-center bg-editorial-grid p-8 text-center">
               <FolderGit2 className="h-10 w-10 text-accent" />
               <p className="mt-3 font-heading text-lg font-semibold text-text-primary">
-                {project.name} — Screenshot Placeholder
+                {project.name}
               </p>
               <p className="mt-1 max-w-md text-xs text-text-secondary">
                 {project.statusNote}
@@ -121,7 +121,7 @@ export const ProjectDetailPage: React.FC = () => {
               </h2>
 
               <div className="mt-4 space-y-3">
-                {project.liveDemoUrl ? (
+                {project.liveDemoUrl && (
                   <a
                     href={project.liveDemoUrl}
                     target="_blank"
@@ -131,14 +131,9 @@ export const ProjectDetailPage: React.FC = () => {
                     <ExternalLink className="h-4 w-4" />
                     <span>Open Live Demo</span>
                   </a>
-                ) : (
-                  <div className="flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-primary p-3 text-xs text-text-secondary">
-                    <Info className="h-4 w-4 shrink-0 text-accent" />
-                    <span>Live Demo URL not configured yet.</span>
-                  </div>
                 )}
 
-                {project.githubUrl ? (
+                {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -148,10 +143,12 @@ export const ProjectDetailPage: React.FC = () => {
                     <Github className="h-4 w-4" />
                     <span>View GitHub Repository</span>
                   </a>
-                ) : (
+                )}
+
+                {!project.liveDemoUrl && !project.githubUrl && (
                   <div className="flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-primary p-3 text-xs text-text-secondary">
                     <Info className="h-4 w-4 shrink-0 text-accent" />
-                    <span>GitHub repository URL not configured yet.</span>
+                    <span>{project.statusNote}</span>
                   </div>
                 )}
               </div>

@@ -10,7 +10,7 @@ export const JourneySection: React.FC = () => {
       <JourneyHero
         className="min-h-[52vh] rounded-2xl border border-border-subtle"
         title="My Journey."
-        subtitle="An editable timeline tracking education, learning milestones, and technical projects."
+        subtitle="A timeline tracking my education, learning milestones, and technical projects."
         titleClassName="font-heading text-4xl sm:text-5xl md:text-6xl font-bold"
         subtitleClassName="text-base sm:text-lg max-w-2xl"
         actions={[

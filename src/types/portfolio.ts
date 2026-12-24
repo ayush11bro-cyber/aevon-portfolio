@@ -32,13 +32,25 @@ export interface Project {
 export interface SkillItem {
   name: string;
   summary: string;
+  icon:
+    | "c"
+    | "javascript"
+    | "typescript"
+    | "html"
+    | "react"
+    | "css"
+    | "tailwind"
+    | "framer"
+    | "git"
+    | "github"
+    | "vscode";
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
   description: string;
-  icon: "programming" | "frontend" | "tools";
+  icon: "programming" | "frontend" | "styling" | "tools";
   items: SkillItem[];
 }
 

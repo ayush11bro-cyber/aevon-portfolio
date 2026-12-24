@@ -57,19 +57,19 @@ const Hero = React.forwardRef<HTMLElement, HeroProps>(
 
             {/* Main glow */}
             <motion.div
-              initial={{ opacity: 0.6, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0.2, scale: 0.9 }}
+              whileInView={{ opacity: 0.35, scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ ease: "easeInOut", duration: 0.8 }}
-              className="absolute inset-auto top-2 z-30 h-44 w-[32rem] rounded-full bg-primary opacity-85 blur-3xl"
+              className="absolute inset-auto top-2 z-30 h-44 w-[32rem] rounded-full bg-primary opacity-35 blur-3xl"
             />
 
             {/* Lamp effect */}
             <motion.div
-              initial={{ width: "10rem", opacity: 0.7 }}
+              initial={{ width: "10rem", opacity: 0.2 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ ease: "easeInOut", delay: 0.15, duration: 0.8 }}
-              whileInView={{ width: "20rem", opacity: 1 }}
+              whileInView={{ width: "20rem", opacity: 0.35 }}
               className="absolute top-0 z-30 h-40 rounded-full bg-primary blur-2xl"
             />
 
@@ -79,13 +79,13 @@ const Hero = React.forwardRef<HTMLElement, HeroProps>(
               viewport={{ once: true, amount: 0.2 }}
               transition={{ ease: "easeInOut", delay: 0.15, duration: 0.8 }}
               whileInView={{ width: "34rem", opacity: 1 }}
-              className="absolute inset-auto top-0 z-50 h-[3px] rounded-full bg-primary shadow-[0_0_28px_6px_rgb(var(--accent-rgb)/0.95),0_0_72px_18px_rgb(var(--accent-rgb)/0.65)]"
+              className="absolute inset-auto top-0 z-50 h-[3px] rounded-full bg-primary shadow-[0_0_15px_3px_rgb(var(--accent-rgb)/0.35),0_0_35px_8px_rgb(var(--accent-rgb)/0.2)]"
             />
 
             {/* Left gradient cone */}
             <motion.div
-              initial={{ opacity: 0.7, width: "16rem" }}
-              whileInView={{ opacity: 1, width: "34rem" }}
+              initial={{ opacity: 0.2, width: "16rem" }}
+              whileInView={{ opacity: 0.4, width: "34rem" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 delay: 0.15,
@@ -96,7 +96,7 @@ const Hero = React.forwardRef<HTMLElement, HeroProps>(
                 backgroundImage:
                   "conic-gradient(var(--conic-position), var(--tw-gradient-stops))",
               }}
-              className="bg-gradient-conic absolute inset-auto right-1/2 top-0 h-64 w-[34rem] overflow-visible from-primary via-primary/45 to-transparent [--conic-position:from_70deg_at_center_top]"
+              className="bg-gradient-conic absolute inset-auto right-1/2 top-0 h-64 w-[34rem] overflow-visible from-primary via-primary/20 to-transparent [--conic-position:from_70deg_at_center_top]"
             >
               <div className="absolute bottom-0 left-0 z-20 h-40 w-[100%] bg-background [mask-image:linear-gradient(to_top,white,transparent)]" />
               <div className="absolute bottom-0 left-0 z-20 h-[100%] w-40 bg-background [mask-image:linear-gradient(to_right,white,transparent)]" />
@@ -104,8 +104,8 @@ const Hero = React.forwardRef<HTMLElement, HeroProps>(
 
             {/* Right gradient cone */}
             <motion.div
-              initial={{ opacity: 0.7, width: "16rem" }}
-              whileInView={{ opacity: 1, width: "34rem" }}
+              initial={{ opacity: 0.2, width: "16rem" }}
+              whileInView={{ opacity: 0.4, width: "34rem" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 delay: 0.15,
@@ -116,7 +116,7 @@ const Hero = React.forwardRef<HTMLElement, HeroProps>(
                 backgroundImage:
                   "conic-gradient(var(--conic-position), var(--tw-gradient-stops))",
               }}
-              className="bg-gradient-conic absolute inset-auto left-1/2 top-0 h-64 w-[34rem] from-transparent via-primary/45 to-primary [--conic-position:from_290deg_at_center_top]"
+              className="bg-gradient-conic absolute inset-auto left-1/2 top-0 h-64 w-[34rem] from-transparent via-primary/20 to-primary [--conic-position:from_290deg_at_center_top]"
             >
               <div className="absolute bottom-0 right-0 z-20 h-[100%] w-40 bg-background [mask-image:linear-gradient(to_left,white,transparent)]" />
               <div className="absolute bottom-0 right-0 z-20 h-40 w-[100%] bg-background [mask-image:linear-gradient(to_top,white,transparent)]" />

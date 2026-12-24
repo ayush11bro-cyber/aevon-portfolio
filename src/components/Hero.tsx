@@ -1,12 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Download,
   Github,
   Linkedin,
   Mail,
+  MessageSquare,
   UserRound,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
@@ -23,18 +23,10 @@ const iconMap = {
   email: Mail,
 };
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
-  const handleResume = () => {
-    if (portfolioData.personal.resumeUrl) {
-      window.open(
-        portfolioData.personal.resumeUrl,
-        "_blank",
-        "noopener,noreferrer"
-      );
-    } else {
-      onOpenResumeModal();
-    }
-  };
+export const Hero: React.FC<HeroProps> = () => {
+  const [imgError, setImgError] = useState(false);
+  const hasProfileImage =
+    Boolean(portfolioData.personal.profileImageUrl) && !imgError;
 
   return (
     <section className="relative overflow-hidden border-b border-border-subtle bg-editorial-grid">
@@ -45,7 +37,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
         <AevonLogo size={420} duration={48} />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <motion.div
@@ -102,14 +94,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
 
-              <button
-                type="button"
-                onClick={handleResume}
+              <Link
+                to="/contact"
                 className="group inline-flex items-center gap-2.5 rounded-xl border border-border-subtle bg-bg-secondary px-6 py-3.5 text-sm font-semibold text-text-primary transition-all hover:border-accent hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Download className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-y-0.5" />
-                <RollingText text="Download Resume" />
-              </button>
+                <MessageSquare className="h-4 w-4 text-accent transition-transform duration-200 group-hover:scale-110" />
+                <RollingText text="Get In Touch" />
+              </Link>
             </motion.div>
 
             <motion.div
@@ -135,16 +126,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                           ? undefined
                           : "noopener noreferrer"
                       }
-                      aria-label={
-                        social.isConfigured
-                          ? social.label
-                          : `${social.label} (Placeholder link — edit in portfolioData.ts)`
-                      }
-                      title={
-                        social.isConfigured
-                          ? social.handle
-                          : `${social.handle} (Editable placeholder)`
-                      }
+                      aria-label={social.label}
+                      title={social.handle}
                       className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary text-text-secondary transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Icon className="h-4 w-4" />
@@ -169,36 +152,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
 
               <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary p-4 shadow-card">
                 <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-primary">
-                  {portfolioData.personal.profileImageUrl ? (
+                  {hasProfileImage ? (
                     <img
-                      src={portfolioData.personal.profileImageUrl}
-                      alt={portfolioData.personal.name}
-                      className="h-full w-full object-cover"
+                      src={portfolioData.personal.profileImageUrl!}
+                      alt={`${portfolioData.personal.name} — AEVON Developer`}
+                      loading="eager"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="h-full w-full object-cover object-top"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-between p-6 text-center">
                       <div className="flex w-full items-center justify-between text-[11px] font-medium uppercase tracking-widest text-text-secondary">
-                        <span>Profile</span>
+                        <span>Developer</span>
                         <AevonLogo size={20} duration={10} />
                       </div>
 
                       <div className="flex flex-col items-center">
-                        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-border-subtle bg-bg-secondary text-accent">
+                        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-accent/40 bg-bg-secondary text-accent shadow-sm">
                           <UserRound className="h-10 w-10" />
                         </div>
-                        <p className="mt-4 font-heading text-base font-semibold text-text-primary">
+                        <p className="mt-4 font-heading text-lg font-bold text-text-primary">
                           {portfolioData.personal.name}
                         </p>
-                        <p className="mt-1 max-w-[220px] text-xs leading-relaxed text-text-secondary">
-                          Editable profile image placeholder. Set{" "}
-                          <code className="rounded bg-bg-secondary px-1 py-0.5 text-accent">
-                            profileImageUrl
-                          </code>{" "}
-                          in{" "}
-                          <code className="rounded bg-bg-secondary px-1 py-0.5 text-text-primary">
-                            portfolioData.ts
-                          </code>
-                          .
+                        <p className="mt-1 text-xs text-text-secondary">
+                          B.Tech CSE · SRM University-AP
                         </p>
                       </div>
 
