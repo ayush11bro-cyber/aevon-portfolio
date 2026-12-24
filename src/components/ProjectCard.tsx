@@ -29,6 +29,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <GlassGlowCard
         gradientFrom={gradient.from}
         gradientTo={gradient.to}
+        subtleDarkGlow
+        innerClassName="dark:bg-bg-secondary dark:group-hover:bg-bg-secondary"
       >
         <Link
           to={`/projects/${project.slug}`}

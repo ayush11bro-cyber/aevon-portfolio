@@ -13,6 +13,7 @@ export interface GlassGlowCardProps {
   gradientTo?: string;
   className?: string;
   innerClassName?: string;
+  subtleDarkGlow?: boolean;
 }
 
 export const GlassGlowCard: React.FC<GlassGlowCardProps> = ({
@@ -21,6 +22,7 @@ export const GlassGlowCard: React.FC<GlassGlowCardProps> = ({
   gradientTo = GLASS_GRADIENTS[0].to,
   className,
   innerClassName,
+  subtleDarkGlow = false,
 }) => {
   const gradientStyle: React.CSSProperties = {
     background: `linear-gradient(315deg, ${gradientFrom}, ${gradientTo})`,
@@ -32,14 +34,20 @@ export const GlassGlowCard: React.FC<GlassGlowCardProps> = ({
       <span
         aria-hidden="true"
         style={gradientStyle}
-        className="pointer-events-none absolute -inset-y-3 left-[16%] z-0 w-[52%] skew-x-[12deg] rounded-xl opacity-40 transition-all duration-500 ease-out group-hover:left-[18px] group-hover:w-[calc(100%-36px)] group-hover:skew-x-0 group-hover:opacity-55"
+        className={cn(
+          "pointer-events-none absolute -inset-y-3 left-[16%] z-0 w-[52%] skew-x-[12deg] rounded-xl opacity-40 transition-all duration-500 ease-out group-hover:left-[18px] group-hover:w-[calc(100%-36px)] group-hover:skew-x-0 group-hover:opacity-55",
+          subtleDarkGlow && "dark:opacity-25 dark:group-hover:opacity-35"
+        )}
       />
 
       {/* Blurred ambient glow ribbon matching the sharp ribbon */}
       <span
         aria-hidden="true"
         style={gradientStyle}
-        className="pointer-events-none absolute -inset-y-3 left-[16%] z-0 w-[52%] skew-x-[12deg] rounded-xl opacity-35 blur-[28px] transition-all duration-500 ease-out group-hover:left-[18px] group-hover:w-[calc(100%-36px)] group-hover:skew-x-0 group-hover:opacity-50"
+        className={cn(
+          "pointer-events-none absolute -inset-y-3 left-[16%] z-0 w-[52%] skew-x-[12deg] rounded-xl opacity-35 blur-[28px] transition-all duration-500 ease-out group-hover:left-[18px] group-hover:w-[calc(100%-36px)] group-hover:skew-x-0 group-hover:opacity-50",
+          subtleDarkGlow && "dark:opacity-15 dark:group-hover:opacity-25"
+        )}
       />
 
       {/* Floating translucent glass square — top left */}
