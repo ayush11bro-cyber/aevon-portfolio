@@ -5,24 +5,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        "bg-primary": "var(--bg-primary)",
-        "bg-secondary": "var(--bg-secondary)",
-        accent: "var(--accent)",
-        "accent-hover": "var(--accent-hover)",
-        "text-primary": "var(--text-primary)",
-        "text-secondary": "var(--text-secondary)",
-        "border-subtle": "var(--border-subtle)",
-        background: "var(--bg-primary)",
-        foreground: "var(--text-primary)",
+        "bg-primary": "rgb(var(--bg-primary-rgb) / <alpha-value>)",
+        "bg-secondary": "rgb(var(--bg-secondary-rgb) / <alpha-value>)",
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
+        "accent-hover": "rgb(var(--accent-hover-rgb) / <alpha-value>)",
+        "text-primary": "rgb(var(--text-primary-rgb) / <alpha-value>)",
+        "text-secondary": "rgb(var(--text-secondary-rgb) / <alpha-value>)",
+        "border-subtle": "rgb(var(--border-subtle-rgb) / <alpha-value>)",
+        background: "rgb(var(--bg-primary-rgb) / <alpha-value>)",
+        foreground: "rgb(var(--text-primary-rgb) / <alpha-value>)",
         primary: {
           DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
-          foreground: "var(--bg-primary)",
+          foreground: "rgb(var(--bg-primary-rgb) / <alpha-value>)",
         },
         muted: {
-          DEFAULT: "var(--bg-secondary)",
-          foreground: "var(--text-secondary)",
+          DEFAULT: "rgb(var(--bg-secondary-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--text-secondary-rgb) / <alpha-value>)",
         },
-        border: "var(--border-subtle)",
+        border: "rgb(var(--border-subtle-rgb) / <alpha-value>)",
       },
       backgroundImage: {
         "gradient-conic": "conic-gradient(var(--tw-gradient-stops))",

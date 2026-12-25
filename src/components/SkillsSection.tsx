@@ -81,36 +81,36 @@ export const SkillsSection: React.FC = () => {
                 innerClassName="p-6"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-bg-primary/65 text-accent backdrop-blur-sm">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-bg-primary/80 text-accent backdrop-blur-sm dark:border-white/15 dark:bg-[#0d0d13]/75">
                     <CategoryIcon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-text-primary">
+                    <h3 className="font-heading text-lg font-bold text-zinc-950 dark:text-white dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
                       {category.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                <p className="mt-3 text-sm font-medium leading-relaxed text-zinc-700 dark:text-zinc-100/90 dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
                   {category.description}
                 </p>
 
-                <ul className="mt-6 space-y-3 border-t border-white/10 pt-5">
+                <ul className="mt-6 space-y-3 border-t border-border-subtle/80 pt-5 dark:border-white/15">
                   {category.items.map((item) => {
                     const TechIcon = skillIcons[item.icon] ?? Code2;
                     return (
                       <li
                         key={item.name}
-                        className="flex items-start gap-3 rounded-xl border border-white/10 bg-bg-primary/55 p-3.5 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-bg-primary/70"
+                        className="flex items-start gap-3 rounded-xl border border-border-subtle/80 bg-bg-primary/75 p-3.5 backdrop-blur-md transition-colors hover:border-accent/40 hover:bg-bg-primary/90 dark:border-white/15 dark:bg-[#0d0d13]/70 dark:hover:border-white/30 dark:hover:bg-[#0d0d13]/80"
                       >
-                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary text-accent">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary text-accent dark:border-white/15 dark:bg-[#181822]">
                           <TechIcon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <span className="font-heading text-sm font-semibold text-text-primary">
+                          <span className="font-heading text-sm font-semibold text-zinc-950 dark:text-white">
                             {item.name}
                           </span>
-                          <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
+                          <p className="mt-0.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-200/95">
                             {item.summary}
                           </p>
                         </div>
